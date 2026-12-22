@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolyGen · Playground</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="summary.js"></script><script defer src="studio.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div id="scrim"></div>
+<aside>
+  <div class="brand"><img src="mark.svg" alt="">PolyGen</div>
+  <button id="new" class="solid"><i data-i="plus"></i> New session</button>
+  <nav><button data-page="home" class="active"><i data-i="grid"></i>Playground</button>
+  <button data-page="history"><i data-i="history"></i>History<span class="badge" id="historyN">0</span></button>
+  <button data-page="providers"><i data-i="layers"></i>Providers<span class="badge">12</span></button></nav>
+  <div class="line"></div><div class="smallcap">Recent sessions</div><div id="recent"></div>
+  <div class="spacer"></div>
+  <button class="guide" id="guide"><i data-i="help"></i>Demo guide<i data-i="diagonal"></i></button>
+  <div class="bottom"><div class="profile">PG</div><div><b>Local workspace</b><small>Private on this device</small></div></div>
+</aside>
+<main>
+  <header><button id="menu" aria-label="Toggle menu"><i data-i="menu"></i></button><span class="path">Workspace</span><i class="path" data-i="right"></i><strong id="crumb">Playground</strong>
+    <div class="spacer"></div><button id="status"><span class="dot"></span><span id="connected">Checking providers</span></button>
+    <button class="icon" title="Refresh providers" aria-label="Refresh providers" id="refresh"><i data-i="refresh"></i></button>
+  </header>
+  <div class="wrap">
+    <section id="home">
+      <div class="row title"><div><h1>Playground</h1><p>One prompt, across models and media.</p></div>
+      <button id="compare" aria-pressed="false"><i data-i="compare"></i>Compare models<span class="switch"></span></button></div>
+      <div class="modes" id="modes"></div>
+      <div class="panel">
+        <div id="tasks"></div>
+        <div class="content">
+          <div id="routers"></div>
+          <div id="providerHint"></div>
+          <div id="thread"></div>
+          <div id="attachment" hidden>
+            <label id="drop" for="upload"><i data-i="upload"></i><span id="fileText"></span><input type="file" hidden id="upload"></label>
+            <div id="preview"></div>
+          </div>
+          <div class="row promptLabel"><label for="prompt" id="promptTitle">Your prompt</label><div class="spacer"></div>
+            <button id="example" class="link"><i data-i="wand"></i>Try example</button><button id="clear" title="Clear input" aria-label="Clear input" class="icon"><i data-i="trash"></i></button></div>
+          <div class="composer"><textarea maxlength="65000" id="prompt" spellcheck="true" rows="5" placeholder="Paste your text here to summarise…"></textarea>
+            <div class="row"><button class="flat" id="attachText" title="Import a text file"><i data-i="clip"></i> Add text file</button><input type="file" id="textfile" accept=".txt,.md,.csv,.json,.js,.py,.java" hidden>
+            <div class="spacer"></div><span id="wordCount">0 words</span></div>
+          </div>
+          <div class="row controls">
+            <div class="row" id="length"><label for="target">Summary length</label><button id="minus" aria-label="Subtract 25 words">−</button><input type="number" min="25" max="500" step="1" id="target" value="100"><button id="plus" aria-label="Add 25 words">+</button><span>words</span></div>
+            <div id="langBox" hidden><label for="language">Translate to</label> <input id="language" value="Hindi" maxlength="60"></div>
+            <div class="spacer"></div>
+            <button id="summarise" class="secondary" hidden>Summarise input</button>
+            <button id="run" class="solid"><i data-i="spark"></i><span id="runLabel">Summarise</span><kbd>Ctrl ↵</kbd></button>
+          </div>
+          <div id="error" role="alert" hidden></div>
+        </div>
+      </div>
+      <div class="row outHead"><h2>Output</h2><span id="outN"></span><div class="spacer"></div><button id="fallback" class="flat" title="Set a visible optional fallback"><i data-i="shield"></i><span>Fallback off</span></button></div>
+      <div id="output" aria-live="polite"></div>
+    </section>
+    <section id="providers" hidden><div class="row title"><div><h1>Providers</h1><p>Keys stay on your local server. Save them in .env, then refresh.</p></div><button class="secondary" id="reload"><i data-i="refresh"></i>Refresh</button></div>
+    <div id="providerList"></div></section>
+    <section id="history" hidden><div class="row title"><div><h1>History</h1><p>Prompts and results saved in this browser.</p></div><button class="secondary" id="clearHistory"><i data-i="trash"></i>Clear history</button></div>
+    <input class="search" type="search" placeholder="Search by prompt, model or output" id="search"><div id="historyList"></div></section>
+  </div>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="modalTitle"></h2><div class="spacer"></div><button class="icon" id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
