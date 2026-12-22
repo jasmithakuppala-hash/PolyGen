@@ -7,7 +7,7 @@ let text=readFileSync(existsSync(path)?path:new URL('.env.example',import.meta.u
 const output=new Writable({write(chunk,encoding,done){done()}});
 const rl=createInterface({input:process.stdin,output,terminal:true});
 console.log('POLYGEN | Private key setup\nPaste each key and press Enter. Input stays hidden. Press Enter to skip a line or keep a saved key.\n');
-const fields=['GROQ_API_KEY','GEMINI_API_KEY','OPENROUTER_API_KEY','COHERE_API_KEY','HF_TOKEN','ELEVENLABS_API_KEY'];
+const fields=['GROQ_API_KEY','GEMINI_API_KEY','OPENROUTER_API_KEY','COHERE_API_KEY','HF_TOKEN','ELEVENLABS_API_KEY','OPENAI_API_KEY','ANTHROPIC_API_KEY','XAI_API_KEY','MISTRAL_API_KEY','DEEPSEEK_API_KEY','RUNWAYML_API_SECRET'];
 for(const field of fields){
   process.stdout.write(field+(parseEnv(text)[field]?' [saved]':'')+' > ');
   const value=(await rl.question('')).trim();

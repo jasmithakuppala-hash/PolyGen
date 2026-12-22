@@ -12,6 +12,8 @@ A local, single-user portal for comparing model outputs across text, audio, imag
 
 Already running? Save key edits and click **Providers → Refresh**. Reload the browser for client changes. Restart Node after server or adapter changes. Shell environment variables take precedence over the local file.
 
+**Adding providers on Windows** — Double-click **Connect-Providers.cmd** for a temporary setup form at http://127.0.0.1:4245. It lists all twelve providers with key-page links and hides previously saved values. Paste only the new keys, click **Save keys locally**, then return to PolyGen and refresh Providers. The form only fills empty entries and closes after 15 minutes. Use Setup-Keys.cmd to replace a key. A saved key still needs an API check. For OpenRouter, choose `openrouter/free` or an explicit `:free` variant when avoiding paid models.
+
 ## Provider and modality support
 
 The table describes implemented adapter paths. API availability depends on region, key permissions, quota and model access. Native generation can require paid credits. A dash means that this adapter has no native route for that operation. All text models additionally support the AI illustration and AI animation workflows described below.
